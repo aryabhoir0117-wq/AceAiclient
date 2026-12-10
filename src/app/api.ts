@@ -38,6 +38,13 @@ export const api = {
     session.clear()
     if (token) sessionStorage.setItem(tokenKey, token)
   },
+  async google(credential: string) {
+    const v = object(unpack(await request('/auth/google', 'POST', { credential })))
+    const token = str(v.access_token)
+    if (!token) throw new ApiError('Google sign-in did not return a session.')
+    session.clear()
+    sessionStorage.setItem(tokenKey, token)
+  },
   async me() { const v = object(unpack(await request('/users/me'))); return { name: str(v.name ?? v.fullName), email: required(str(v.email), 'your email address') } },
   async upload(file: File): Promise<Resume> { const body = new FormData(); body.set('resume', file); const v = object(unpack(await request('/resume/upload', 'POST', body))); return { id: required(idOf(v.id ?? v.resumeId), 'the uploaded resume ID'), name: file.name, size: file.size } },
   async start(resumeId: string) { const v = object(unpack(await request('/interview/start', 'POST', { resumeId }))); return required(idOf(v.id ?? v.interviewId), 'the interview ID') },
