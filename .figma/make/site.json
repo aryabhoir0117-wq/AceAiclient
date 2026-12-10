@@ -1,0 +1,10 @@
+{
+  "description": "Prepare for job interviews with resume-based AI practice, personalized questions, and actionable feedback that helps candidates build confidence and improve.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-canvas: #f8f9fd;
+  --color-panel: #ffffff;
+  --color-ink: #14172c;
+  --color-muted: #5f657b;
+  --color-line: #e5e7f0;
+  --color-action: #6155eb;
+}
+
+:root[data-theme='dark'] {
+  --color-canvas: #0d1020;
+  --color-panel: #15192b;
+  --color-ink: #f3f3fa;
+  --color-muted: #a5aac1;
+  --color-line: #2a3048;
+  --color-action: #8b7fff;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { @apply bg-canvas font-sans text-ink; }
+  button:not(:disabled) { cursor: pointer; }
+  :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #9a87ff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+}
+
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { opacity: .55; transform: scale(.88); } }
+@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(46px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fill-score { from { stroke-dashoffset: 100; } }
