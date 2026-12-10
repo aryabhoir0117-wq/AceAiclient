@@ -1,7 +1,14 @@
 {
+  "title": "ACEAI",
   "description": "Prepare for job interviews with resume-based AI practice, personalized questions, and actionable feedback that helps candidates build confidence and improve.",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "/preview.png"
   },
   "accessibility": {
     "addBypassLinks": false,
